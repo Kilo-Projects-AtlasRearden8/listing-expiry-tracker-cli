@@ -1,60 +1,83 @@
 # Listing Expiry Tracker CLI
 
-A local-first command-line tool for eBay and Amazon resellers who want to
-track active listings, expiry dates, and relist reminders without API keys,
-accounts, or cloud services.
+A friendly, local-first command-line tool for eBay and Amazon resellers who want to
+keep track of active listings, expiry dates, and relist reminders — without API keys,
+marketplace accounts, or anything leaving your computer.
 
-Data lives in a local JSON file (`~/.listing_expiry_tracker/listings.json`),
-and listings can be exported to CSV at any time. Built and maintained by
-[Asdale Dynamics, LLC](https://dylanasdale.github.io) — practical, beginner-friendly
-tools for resellers, authors, and small businesses.
+Built by [Asdale Dynamics, LLC](https://dylanasdale.github.io), practical tools for
+resellers, authors, and small businesses, explained plainly and never condescendingly.
 
-## Problem
+---
 
-Resellers list dozens of items on eBay and Amazon with 30-day (or longer)
-Good 'Til Cancelled listings. When a listing expires, the item disappears from
-search and sales stop — often noticed only after revenue has already been lost.
-Seller Hub shows end dates, but it does not send local expiry reminders or let
-you export a shortlist of what needs relisting. Calendars and memory are the
-common workaround, and both fail under volume.
+## The problem
+
+If you sell on eBay or Amazon, your listings don't last forever. A listing can expire
+and quietly disappear from search, and with it your sales. It's easy to lose track when
+you're juggling dozens of items across two marketplaces.
+
+Most sellers cope with a phone calendar, a spreadsheet, or plain memory. That works
+until it doesn't — a listing lapses during a busy week, and you don't notice until the
+sales have already stopped. eBay's Seller Hub shows end dates, but it won't nudge you
+locally or hand you a shortlist of what needs relisting.
+
+This CLI is built for that exact moment: a list of what's active, what's expiring soon,
+and a way to relist with one command.
+
+---
+
+## What it does
+
+- **Add** a listing with marketplace, title, SKU, price, and expiry date.
+- **List** your active listings, sorted by soonest expiry first.
+- **See** what's expiring within the next N days (default 7).
+- **Relist** a listing by ID, extending it 30 days (or to a date you choose).
+- **Remove** a listing you no longer need.
+- **Export** everything to CSV so you can open it in a spreadsheet.
+
+Everything lives in a local JSON file on your machine. No network calls, no API keys,
+no sign-ups. Back up that file like any other important document.
+
+---
 
 ## Usage
 
-Run with Python 3 (no installation required):
+You only need Python 3 (tested with 3.13). No installation required:
 
 ```bash
 python3 tracker.py add --marketplace eBay --title "Vintage NES Console" --sku GAME-001 --price 49.99 --expiry 2026-12-15
 ```
 
+Add another:
+
 ```bash
 python3 tracker.py add --marketplace Amazon --title "Retro Controller" --sku GAME-002 --expiry 2026-11-20
 ```
 
-See active listings ordered by soonest expiry:
+See your active listings, closest-to-expiring first:
 
 ```bash
 python3 tracker.py list
 ```
 
-Show listings expiring within the next 7 days:
+See what's expiring within the next 7 days:
 
 ```bash
 python3 tracker.py expiring
 ```
 
-Show listings expiring within the next 14 days:
+See what's expiring within the next 14 days:
 
 ```bash
 python3 tracker.py expiring --days 14
 ```
 
-Relist (extend) an expired or expiring listing by ID, adding 30 days:
+Relist (extend) a listing by its ID, adding 30 days:
 
 ```bash
 python3 tracker.py relist <listing-id>
 ```
 
-Relist with a custom expiry date:
+Relist with a specific expiry date:
 
 ```bash
 python3 tracker.py relist <listing-id> --expiry 2026-12-20
@@ -66,24 +89,26 @@ Remove a listing:
 python3 tracker.py remove <listing-id>
 ```
 
-Export every listing to CSV:
+Export all listings to CSV:
 
 ```bash
 python3 tracker.py export listings.csv
 ```
 
-## Commands
+### Command quick reference
 
-| Command | Purpose |
-|---------|---------|
-| `add` | Add a new active listing (marketplace, title, expiry, optional SKU/price) |
-| `list` | Show active listings sorted by soonest expiry |
-| `expiring` | Show active listings expiring within N days (default 7) |
-| `relist` | Extend a listing by ID (+30 days by default, or `--expiry`) |
+| Command | What it does |
+|---------|--------------|
+| `add` | Add a new active listing |
+| `list` | Show active listings, soonest expiry first |
+| `expiring` | Show listings expiring within N days (default 7) |
+| `relist` | Extend a listing by ID (+30 days by default) |
 | `remove` | Remove a listing by ID |
 | `export` | Write all listings to a CSV file |
 
-## Data
+---
+
+## Where your data lives
 
 Listings are stored locally as JSON at:
 
@@ -91,26 +116,47 @@ Listings are stored locally as JSON at:
 ~/.listing_expiry_tracker/listings.json
 ```
 
-No network calls are made. No API keys, marketplace accounts, or personal data
-are required or collected. Back up the JSON file like any other local document.
+Nothing is sent anywhere. No API keys, marketplace credentials, or personal data are
+collected or required. Back up this file the way you back up your other records.
 
-## Tests
+---
 
-Run the test suite offline with pytest:
+## Running the tests
+
+The project includes tests for the date logic and storage behavior. Run them offline
+with pytest:
 
 ```bash
 pytest
 ```
 
-Tests cover date arithmetic (`days_until`), status computation, and Store
-behaviour (add, list, expiring_soon, relist, remove, CSV export) using
-temporary files.
+You should see all tests pass.
+
+---
+
+## Installing (optional)
+
+If you'd rather install it as a command you can run from anywhere:
+
+```bash
+pip install .
+```
+
+Then run it with:
+
+```bash
+tracker add --marketplace eBay --title "Example Item" --expiry 2026-12-31
+```
+
+---
 
 ## Credits
 
-Created by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana) — beginner-friendly
-AI education, books, and practical tools for resellers, authors, and small
-businesses. Hub: https://dylanasdale.github.io
+Created by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana) — beginner-friendly AI
+education, books, and practical tools for resellers, authors, and small businesses.
+Hub: https://dylanasdale.github.io
+
+---
 
 ## License
 
